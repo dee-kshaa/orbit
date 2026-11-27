@@ -16,7 +16,7 @@ test "$(/usr/libexec/PlistBuddy -c 'Print :LSMinimumSystemVersion' "$INFO")" = "
 EXECUTABLE_PATH="$APP/Contents/MacOS/$EXECUTABLE"
 test -f "$EXECUTABLE_PATH"
 test -x "$EXECUTABLE_PATH"
-file "$EXECUTABLE_PATH" | rg -q 'Mach-O universal binary'
+file "$EXECUTABLE_PATH" | grep -q 'Mach-O universal binary'
 lipo "$EXECUTABLE_PATH" -verify_arch arm64 x86_64
 codesign --verify --deep --strict "$APP"
 echo "Verified app bundle: $APP ($EXECUTABLE)"

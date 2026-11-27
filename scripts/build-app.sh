@@ -17,7 +17,7 @@ BUILD_LOG="$ROOT/work/xcodebuild.log"
 if ! xcodebuild -quiet -project "$ROOT/Orbit.xcodeproj" -scheme Orbit -configuration Release \
   -sdk macosx -destination 'generic/platform=macOS' \
   -derivedDataPath "$DERIVED_DATA" CODE_SIGNING_ALLOWED=NO build >"$BUILD_LOG" 2>&1; then
-  rg -n 'error:|warning:|BUILD FAILED|CodeSign failed|not allowed' "$BUILD_LOG" || tail -100 "$BUILD_LOG"
+  grep -nE 'error:|warning:|BUILD FAILED|CodeSign failed|not allowed' "$BUILD_LOG" || tail -100 "$BUILD_LOG"
   exit 1
 fi
 
