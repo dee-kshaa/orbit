@@ -26,13 +26,14 @@ Updated: 2026-11-27
 - Synchronous ImageIO pixel-dimension reads blocked context detection on some files. Context classification now uses file type and defers pixel decoding to explicit image actions.
 - File chooser clicks were treated as outside clicks. Orbit now suspends outside-click dismissal while the chooser is active and discards stale queued clicks after it closes.
 - Choosing a file showed file details but left the palette context as unknown. Orbit now classifies the selected URL and refreshes actions for that file type.
+- The first clean GitHub Actions builds exposed an undeclared `ripgrep` dependency in the bundle-verification scripts. Replaced it with macOS's built-in `grep` and reran the full matrix successfully.
 
 ## Validation
 
-- SwiftPM tests: 9 passed, 0 failed on macOS 26.5 Apple Silicon.
+- SwiftPM tests: 9 passed, 0 failed locally on macOS 26.5 Apple Silicon; 9 passed on each of macOS 15 Intel, macOS 15 Apple Silicon, and macOS 26 Apple Silicon in GitHub Actions.
 - Local release build: universal executable and strict app-bundle verification passed after clearing File Provider/Finder metadata injected into the bundle.
 - The latest app was launched through Launch Services and remained running. The user confirmed the palette stays open after file selection.
-- `.github/workflows/macos.yml` runs tests and a universal build on macOS 15 Intel, macOS 15 Apple Silicon, and macOS 26 Apple Silicon. Hosted CI results are pending the first GitHub run.
+- `.github/workflows/macos.yml` runs tests and a universal build on macOS 15 Intel, macOS 15 Apple Silicon, and macOS 26 Apple Silicon. Latest GitHub Actions run passed all three jobs.
 
 ## Limitations
 
