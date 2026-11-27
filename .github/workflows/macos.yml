@@ -1,0 +1,49 @@
+name: macOS compatibility
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: ${{ matrix.label }}
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            architecture: arm64
+            label: macOS 15 · Apple Silicon
+          - runner: macos-15-intel
+            architecture: x86_64
+            label: macOS 15 · Intel
+          - runner: macos-26
+            architecture: arm64
+            label: macOS 26 · Apple Silicon
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      - name: Show toolchain and host architecture
+        run: |
+          sw_vers
+          uname -m
+          swift --version
+          xcodebuild -version
+          test "$(uname -m)" = "${{ matrix.architecture }}"
+
+      - name: Run unit tests
+        run: swift test
+
+      - name: Build and verify universal app
+        run: bash scripts/build-app.sh
+
+      - name: Check Intel and Apple Silicon executable slices
+        run: lipo build/Orbit.app/Contents/MacOS/Orbit -verify_arch x86_64 arm64
